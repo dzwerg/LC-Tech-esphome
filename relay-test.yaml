@@ -1,0 +1,74 @@
+# Bench test only: disconnect all heating and mains loads.
+esphome:
+  name: lc-tech-relay-test
+esp32:
+  board: esp32dev
+logger:
+  baud_rate: 0
+api:
+ota:
+  - platform: esphome
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+uart:
+  id: relay_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 115200
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+switch:
+  - platform: template
+    name: "Test Relay 1"
+    id: relay1
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - uart.write:
+          id: relay_uart
+          data: [0xA0, 0x01, 0x01, 0xA2]
+    turn_off_action:
+      - uart.write:
+          id: relay_uart
+          data: [0xA0, 0x01, 0x00, 0xA1]
+  - platform: template
+    name: "Test Relay 2"
+    id: relay2
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - uart.write:
+          id: relay_uart
+          data: [0xA0, 0x02, 0x01, 0xA3]
+    turn_off_action:
+      - uart.write:
+          id: relay_uart
+          data: [0xA0, 0x02, 0x00, 0xA2]
+  - platform: template
+    name: "Test Relay 3"
+    id: relay3
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - uart.write:
+          id: relay_uart
+          data: [0xA0, 0x03, 0x01, 0xA4]
+    turn_off_action:
+      - uart.write:
+          id: relay_uart
+          data: [0xA0, 0x03, 0x00, 0xA3]
+  - platform: template
+    name: "Test Relay 4"
+    id: relay4
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - uart.write:
+          id: relay_uart
+          data: [0xA0, 0x04, 0x01, 0xA5]
+    turn_off_action:
+      - uart.write:
+          id: relay_uart
+          data: [0xA0, 0x04, 0x00, 0xA4]
